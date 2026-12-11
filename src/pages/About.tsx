@@ -5,7 +5,7 @@ import profileImg from "../assets/myself.jpeg";
 
 export default function About() {
   return (
-    <div className="py-[var(--section-gap)] pt-12 md:pt-24">
+    <div id="about" className="py-[var(--section-gap)] pt-12 md:pt-24">
       <div className="container mx-auto px-6">
         {/* HERO SECTION */}
         <section className="grid gap-12 lg:grid-cols-2 items-center mb-40">

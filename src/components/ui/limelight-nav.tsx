@@ -22,20 +22,32 @@ export const LimelightNav = ({
   className,
   limelightClassName,
 }: LimelightNavProps) => {
-  const location = useLocation()
-  const navigate = useNavigate()
-  
-  // Find active index based on current path
-  const defaultActiveIndex = items.findIndex(item => location.pathname === item.path)
-  const [activeIndex, setActiveIndex] = useState(defaultActiveIndex >= 0 ? defaultActiveIndex : 0)
+  const [activeIndex, setActiveIndex] = useState(0)
   const [isReady, setIsReady] = useState(false)
   const navItemRefs = useRef<(HTMLAnchorElement | null)[]>([])
   const limelightRef = useRef<HTMLDivElement | null>(null)
 
   React.useEffect(() => {
-    const idx = items.findIndex(item => location.pathname === item.path)
-    if (idx >= 0) setActiveIndex(idx)
-  }, [location.pathname, items])
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = items.findIndex((item) => item.path.replace('#', '') === entry.target.id)
+            if (index >= 0) setActiveIndex(index)
+          }
+        })
+      },
+      { threshold: 0.3, rootMargin: "-10% 0px -40% 0px" }
+    )
+
+    items.forEach((item) => {
+      const targetId = item.path.replace('#', '')
+      const element = document.getElementById(targetId)
+      if (element) observer.observe(element)
+    })
+
+    return () => observer.disconnect()
+  }, [items])
 
   useLayoutEffect(() => {
     if (items.length === 0) {
@@ -73,9 +85,15 @@ export const LimelightNav = ({
             activeIndex === index ? "text-primary" : "text-muted-foreground hover:text-foreground"
           )}
           key={item.id}
+          href={item.path}
           onClick={(e) => {
             e.preventDefault()
-            navigate(item.path)
+            const targetId = item.path.replace('#', '')
+            const targetElement = document.getElementById(targetId)
+            if (targetElement) {
+              targetElement.scrollIntoView({ behavior: 'smooth' })
+              setActiveIndex(index)
+            }
           }}
           ref={el => {
             navItemRefs.current[index] = el

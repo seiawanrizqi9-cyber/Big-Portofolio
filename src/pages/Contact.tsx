@@ -6,7 +6,7 @@ import instagramImg from "../assets/instagram.png";
 
 export default function Contact() {
   return (
-    <div className="py-[var(--section-gap)] pt-12 md:pt-24 min-h-screen">
+    <div id="contact" className="py-[var(--section-gap)] pt-12 md:pt-24 min-h-screen">
       <div className="container mx-auto px-6 max-w-[900px]">
         {/* Header Section */}
         <section className="mb-16 text-center">
@@ -146,7 +146,7 @@ export default function Contact() {
             {/* Map Section */}
             <div className="h-[300px] md:h-[400px] w-full bg-muted/20 relative border-t border-border">
               <iframe
-                src="https://www.google.com/maps/place/Pondok+IT/@-7.9963577,110.2928948,17z/data=!3m1!4b1!4m6!3m5!1s0x2e7a57d3554e3c31:0xf12f0cd502f34b39!8m2!3d-7.996363!4d110.2954697!16s%2Fg%2F11ng672p5v?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D"
+                src="https://www.google.com/maps/place/Pondok+IT+Indonesia/@-7.9963577,110.2928948,17z/data=!3m1!4b1!4m6!3m5!1s0x2e7a57d3554e3c31:0xf12f0cd502f34b39!8m2!3d-7.996363!4d110.2954697!16s%2Fg%2F11ng672p5v?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D"
                 width="100%"
                 height="100%"
                 style={{

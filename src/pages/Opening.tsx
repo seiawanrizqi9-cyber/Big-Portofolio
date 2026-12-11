@@ -115,83 +115,54 @@ export const Terminal = ({ children, className }: TerminalProps) => {
   )
 }
 
+const progressArrays = [
+  [10, 17, 34, 51, 68, 91, 100],
+  [7, 19, 29, 48, 61, 88, 100],
+  [12, 25, 39, 52, 67, 94, 100]
+];
+
 export default function Opening() {
-  const [inputValue, setInputValue] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [success, setSuccess] = useState(false);
   const navigate = useNavigate();
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      if (inputValue.trim() === "npm install portofolio user") {
-        setSubmitted(true);
+  useEffect(() => {
+    // Pick random array
+    const selectedArray = progressArrays[Math.floor(Math.random() * progressArrays.length)];
+    let index = 0;
+    
+    const interval = setInterval(() => {
+      if (index < selectedArray.length) {
+        setProgress(selectedArray[index]);
+        index++;
+      } else {
+        clearInterval(interval);
+        setSuccess(true);
         setTimeout(() => {
           navigate("/home");
-        }, 7500); 
-      } else {
-        // If they type something else, we can just clear it or let them try again
-        setInputValue("");
+        }, 1500); 
       }
-    }
-  };
+    }, 400); // 400ms per step
+
+    return () => clearInterval(interval);
+  }, [navigate]);
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center p-8 bg-zinc-950">
-      <Terminal className="bg-zinc-950 text-zinc-100 border-zinc-800">
-        {!submitted ? (
-          <div className="flex flex-col gap-4">
-            <AnimatedSpan delay={100} className="text-zinc-400">
-              Please enter command: <span className="text-zinc-100 font-semibold">npm install portofolio user</span>
-            </AnimatedSpan>
-            <div className="flex items-center text-sm font-normal tracking-tight">
-              <span className="mr-2 text-zinc-400">$</span>
-              <input
-                type="text"
-                autoFocus
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="bg-transparent outline-none flex-1 text-zinc-100 font-mono"
-                placeholder=""
-              />
-            </div>
-          </div>
-        ) : (
-          <>
-            <div className="flex items-center text-sm font-normal tracking-tight">
-              <span className="mr-2 text-zinc-400">$</span>
-              <span>npm install portofolio user</span>
-            </div>
-            <AnimatedSpan delay={500} className="text-zinc-400">
-              Fetching packages...
-            </AnimatedSpan>
-            <AnimatedSpan delay={1500} className="text-zinc-400">
-              Installing dependencies:
-            </AnimatedSpan>
-            <AnimatedSpan delay={2000}>
-              <span className="text-green-400">✓</span> @portofolio/ui
-            </AnimatedSpan>
-            <AnimatedSpan delay={2500}>
-              <span className="text-green-400">✓</span> @portofolio/animations
-            </AnimatedSpan>
-            <AnimatedSpan delay={3000}>
-              <span className="text-green-400">✓</span> @portofolio/data
-            </AnimatedSpan>
-            <AnimatedSpan delay={3500}>
-              <span className="text-green-400">✓</span> @portofolio/assets
-            </AnimatedSpan>
-            <AnimatedSpan delay={4500} className="text-green-400">
-              Success! Installed portofolio user
-            </AnimatedSpan>
-            <TypingAnimation delay={5000}>$ starting development server...</TypingAnimation>
-            <AnimatedSpan delay={6000} className="text-blue-400">
-              ▲ Ready
-            </AnimatedSpan>
-            <AnimatedSpan delay={6500} className="text-zinc-400">
-              - Redirecting to Home...
-            </AnimatedSpan>
-          </>
-        )}
-      </Terminal>
+    <div className="fixed inset-0 flex items-center justify-center p-8 bg-zinc-950 font-mono">
+      <div className="w-full max-w-lg flex flex-col gap-6">
+        <div className="flex justify-between text-zinc-400 text-sm">
+          <span>{success ? <span className="text-green-400">Loading success</span> : "Initializing..."}</span>
+          <span className="text-zinc-100">{progress}%</span>
+        </div>
+        
+        {/* Loading Bar */}
+        <div className="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+          <div 
+            className="h-full bg-zinc-100 transition-all duration-300 ease-out" 
+            style={{ width: `${progress}%` }} 
+          />
+        </div>
+      </div>
     </div>
   )
 }

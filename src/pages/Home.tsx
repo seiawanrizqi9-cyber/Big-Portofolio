@@ -1,7 +1,8 @@
 import Hero from "../components/sections/Hero/Hero";
-import About from "../components/sections/About/about";
-import Skills from "../components/sections/Skills/Skills";
-import Projects from "../components/sections/Projects/Projects";
+import About from "./About";
+import Skills from "./Skills";
+import Projects from "./Projects";
+import Contact from "./Contact";
 
 const Home = () => {
   return (
@@ -10,6 +11,7 @@ const Home = () => {
       <About />
       <Skills />
       <Projects />
+      <Contact />
     </>
   );
 };

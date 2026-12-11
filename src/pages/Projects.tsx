@@ -7,7 +7,7 @@ import habbitForgeImg from "../assets/habbit forge.jpg";
 
 export default function Projects() {
   return (
-    <div className="py-[var(--section-gap)] pt-12 md:pt-24 min-h-screen">
+    <div id="projects" className="py-[var(--section-gap)] pt-12 md:pt-24 min-h-screen">
       <div className="container mx-auto px-6 max-w-[1200px]">
         
         {/* Header Section */}

@@ -1,11 +1,11 @@
 import { LimelightNav } from "../ui/limelight-nav";
 
 const menus = [
-  { id: "home", label: "Home", path: "/home" },
-  { id: "skills", label: "Skills", path: "/skills" },
-  { id: "about", label: "About", path: "/about" },
-  { id: "projects", label: "Projects", path: "/projects" },
-  { id: "contact", label: "Contact", path: "/contact" },
+  { id: "hero", label: "Home", path: "#hero" },
+  { id: "skills", label: "Skills", path: "#skills" },
+  { id: "about", label: "About", path: "#about" },
+  { id: "projects", label: "Projects", path: "#projects" },
+  { id: "contact", label: "Contact", path: "#contact" },
 ];
 
 export default function Navbar() {

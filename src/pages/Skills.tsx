@@ -8,7 +8,7 @@ export default function Skills() {
   const frontendSkills = skills.filter((skill) => skill.category === "frontend");
 
   return (
-    <div className="py-[var(--section-gap)] pt-12 md:pt-24">
+    <div id="skills" className="py-[var(--section-gap)] pt-12 md:pt-24">
       <div className="container mx-auto px-6">
         <div className="mb-20 text-center">
           <span className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
